@@ -2,6 +2,8 @@ INSERT INTO station (id, "name", altitude) VALUES (1, 'La Montagne', 2500);
 INSERT INTO station (id, "name", altitude) VALUES (2, 'Le Sud', 200);
 INSERT INTO station (id, "name", altitude) VALUES (3, 'La Plage', 10);
 
+INSERT INTO station (id, "name", altitude) VALUES (4, 'Station1', 300), (5, 'Station2', 3300);
+
 INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (1, 1, 'Le Magnifique', 3, 'rue du bas', 'Pralo');
 INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (2, 1, 'Hotel du haut', 1, 'rue du haut', 'Pralo');
 INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (3, 2, 'Le Narval', 3, 'place de la liberation', 'Vonten');
@@ -9,6 +11,8 @@ INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (4, 2, 
 INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (5, 2, 'RR Hotel', 5, 'place du bas', 'Bretou');
 INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (6, 2, 'La Brique', 2, 'place du haut', 'Bretou');
 INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (7, 3, 'Le Beau Rivage', 3, 'place du centre', 'Toras');
+
+INSERT INTO hotel (id, station_id, name, category, address, city) VALUES (8, 1, 'Hotel1', 3, 'avenue de la montagne', 'Chamonix'), (9, 2, 'Hotel2', 3, 'route de la mairie', 'Saint-Lary-Soulan');
 
 INSERT INTO room ("number", hotel_id, capacity, "type") VALUES ('001', 1, 2, 1);
 INSERT INTO room ("number", hotel_id, capacity, "type") VALUES ('002', 1, 3, 1);
@@ -74,6 +78,8 @@ INSERT INTO room ("number", hotel_id, capacity, "type") VALUES ('201', 7, 5, 1);
 INSERT INTO room ("number", hotel_id, capacity, "type") VALUES ('202', 7, 5, 1);
 INSERT INTO room ("number", hotel_id, capacity, "type") VALUES ('203', 7, 5, 1);
 
+INSERT INTO room ("number", hotel_id, capacity, "type") VALUES ('2323', 1, 2, 3), ('1923', 2, 3, 4);
+
 INSERT INTO client (last_name, first_name, address, city) VALUES ('Doe', 'John', '', 'LA');
 INSERT INTO client (last_name, first_name, address, city) VALUES ('Homme', 'Josh', '', 'Palm Desert');
 INSERT INTO client (last_name, first_name, address, city) VALUES ('Paul', 'Weller', '', 'Londres');
@@ -81,6 +87,8 @@ INSERT INTO client (last_name, first_name, address, city) VALUES ('White', 'Jack
 INSERT INTO client (last_name, first_name, address, city) VALUES ('Claypool', 'Les', '', 'San Francisco');
 INSERT INTO client (last_name, first_name, address, city) VALUES ('Squire', 'Chris', '', 'Londres');
 INSERT INTO client (last_name, first_name, address, city) VALUES ('Wood', 'Ronnie', '', 'Londres');
+
+INSERT INTO client (last_name, first_name, address, city) VALUES ('Dubosc', 'Frank', '', 'Paris'), ('Sy', 'Omar', '', 'Bordeaux');
 
 INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end_date, price, deposit) VALUES (1, 1, '2022-01-10', '2022-07-01', '2022-07-15', 2400, 800);
 INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end_date, price, deposit) VALUES (2, 2, '2022-01-10', '2022-07-01', '2022-07-15', 3400, 100);
@@ -90,3 +98,5 @@ INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end
 INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end_date, price, deposit) VALUES (4, 6, '2022-01-10', '2022-07-01', '2022-07-15', 2400, 780);
 INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end_date, price, deposit) VALUES (4, 6, '2022-01-10', '2022-07-01', '2022-07-15', 500, 80);
 INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end_date, price, deposit) VALUES (4, 1, '2022-01-10', '2022-07-01', '2022-07-15', 40, 0);
+
+INSERT INTO booking (room_id, client_id, booking_date, stay_start_date, stay_end_date, price, deposit) VALUES (1, 1, '2026-01-01', '2026-01-02', '2026-01-03', 4500, 1200), (2, 2, '2026-01-04', '2026-01-05', '2026-01-07', 8433, 2300);

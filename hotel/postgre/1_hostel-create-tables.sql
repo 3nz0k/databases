@@ -29,4 +29,30 @@ CREATE TABLE hotel (
 );
 
 -- Tables à insérer ici
+create table room (
+id SERIAL primary key,
+hotel_id int,
+number varchar(50) not null,
+capacity int,
+type int,
+foreign key (hotel_id) references hotel(id));
 
+create table client (
+id SERIAL primary key,
+first_name varchar(50),
+last_name varchar(50),
+address varchar(50),
+city varchar(50)
+);
+
+create table booking (
+id SERIAL primary key,
+room_id int,
+client_id int,
+booking_date date,
+stay_start_date date,
+stay_end_date date,
+price int,
+deposit int,
+foreign key (room_id) references room(id),
+foreign key (client_id) references client(id));

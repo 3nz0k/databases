@@ -1,7 +1,7 @@
 # Plus d'information sur la mise en place et l'utilisation de ce fichier de configuration :
 # - https://medium.com/@agusmahari/docker-how-to-install-postgresql-using-docker-compose-d646c793f216
 services:
-  postgres:
+  orders-postgres:
     # Nom du conteneur qui sera créé
     container_name: orders-postgre-db
     # Image de base utilisée (vous pouvez changer la version en vous référant au Docker Hub : https://hub.docker.com/)
@@ -23,3 +23,20 @@ services:
     # Création du volume permettant d'ajouter le script de création de la base de données au conteneur Docker
     volumes:
       - ./orders/postgre/orders-postgre.sql:/docker-entrypoint-initdb.d/orders-postgre.sql
+
+  hotel-postgres:
+    # Nom du conteneur qui sera créé
+    container_name: hotel-postgre-db
+    # Image de base utilisée (vous pouvez changer la version en vous référant au Docker Hub : https://hub.docker.com/)
+    build:
+      context: ./hotel/postgre
+      dockerfile: Dockerfile
+      
+    ports:
+      - "5444:5432"
+    # Le "docker engine" tente systématiquement de redémarrer le conteneur
+    # de plus, le conteneur est démarrer automatiquement au lancement du "docker engine"
+    restart: always
+    # Création du volume permettant d'ajouter le script de création de la base de données au conteneur Docker
+    volumes:
+      - ./hotel/postgre/1_hostel-create-tables.sql:/docker-entrypoint-initdb.d/1_hostel-create-tables.sql
