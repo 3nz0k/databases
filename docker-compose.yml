@@ -40,3 +40,20 @@ services:
     # Création du volume permettant d'ajouter le script de création de la base de données au conteneur Docker
     volumes:
       - ./hotel/postgre/1_hostel-create-tables.sql:/docker-entrypoint-initdb.d/1_hostel-create-tables.sql
+
+  cogip-supply-postgres:
+    # Nom du conteneur qui sera créé
+    container_name: cogip-supply-postgre-db
+    # Image de base utilisée (vous pouvez changer la version en vous référant au Docker Hub : https://hub.docker.com/)
+    build:
+      context: ./cogip-supply/
+      dockerfile: Dockerfile
+      
+    ports:
+      - "5445:5432"
+    # Le "docker engine" tente systématiquement de redémarrer le conteneur
+    # de plus, le conteneur est démarrer automatiquement au lancement du "docker engine"
+    restart: always
+    # Création du volume permettant d'ajouter le script de création de la base de données au conteneur Docker
+    volumes:
+      - ./cogip-supply/cogip-supply-postgre.sql:/docker-entrypoint-initdb.d/cogip-supply-postgre.sql
